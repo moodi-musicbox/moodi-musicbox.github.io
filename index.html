@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MOODI Music Box – Hát, Chụp, Chill</title>
+<meta name="description" content="MOODI Music Box: phòng hát, photobooth, đồ ăn và nước uống. Xem bảng giá, menu và đặt phòng.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #1a0b24;
+    --bg-2: #241032;
+    --card: #2e1640;
+    --line: #4a2a63;
+    --pink: #ff8fd1;
+    --pink-strong: #ff5fbf;
+    --cream: #fff4ea;
+    --muted: #cdb6dc;
+    --ok: #7ee0a8;
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: radial-gradient(1200px 600px at 50% -200px, #3b1452 0%, var(--bg) 60%) fixed, var(--bg);
+    color: var(--cream);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; }
+
+  /* ---------- Thanh trên cùng ---------- */
+  .topbar {
+    position: sticky; top: 0; z-index: 20;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 10px 16px;
+    background: rgba(26, 11, 36, .85);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .brand { font-weight: 800; letter-spacing: .5px; font-size: 20px; text-decoration: none; }
+  .brand span { color: var(--pink); }
+  .nav { display: flex; align-items: center; gap: 6px; }
+  .nav a.link {
+    text-decoration: none; color: var(--muted); font-weight: 500; font-size: 15px;
+    padding: 8px 10px; border-radius: 10px;
+  }
+  .nav a.link:hover { color: var(--cream); background: var(--bg-2); }
+
+  .btn {
+    appearance: none; border: 0; cursor: pointer; font: inherit; font-weight: 700;
+    color: #2a0a2f; background: linear-gradient(135deg, #ffb3df, var(--pink-strong));
+    padding: 12px 20px; border-radius: 999px; text-decoration: none; display: inline-flex;
+    align-items: center; justify-content: center; gap: 8px;
+    box-shadow: 0 6px 24px rgba(255, 95, 191, .35);
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:hover { transform: translateY(-1px); box-shadow: 0 10px 30px rgba(255, 95, 191, .45); }
+  .btn:active { transform: translateY(0); }
+  .btn.small { padding: 8px 14px; font-size: 14px; }
+  .btn.ghost { background: transparent; color: var(--cream); border: 1px solid var(--line); box-shadow: none; }
+  .btn.block { width: 100%; }
+
+  /* ---------- Phần đầu trang ---------- */
+  .hero { max-width: 980px; margin: 0 auto; padding: 20px 16px 8px; text-align: center; }
+  .hero .logo { width: 100%; height: auto; max-width: 760px; margin: 0 auto; border-radius: 24px; }
+  .hero .info { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 16px 0 0; }
+  .chip {
+    font-size: 14px; color: var(--muted); background: var(--bg-2);
+    border: 1px solid var(--line); padding: 6px 12px; border-radius: 999px;
+  }
+  .hero .cta { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 560px; margin: 16px auto 0; }
+  .hero .cta .btn { padding: 14px 12px; font-size: 16px; }
+
+  /* ---------- Địa chỉ & số điện thoại ---------- */
+  .contact-top {
+    display: grid; gap: 8px; max-width: 560px; margin: 14px auto 0;
+    background: linear-gradient(135deg, rgba(255,95,191,.16), rgba(140,82,255,.14));
+    border: 1px solid var(--line); border-radius: 18px; padding: 12px;
+  }
+  .contact-top a { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--cream); text-align: left; }
+  .contact-top .ic { width: 38px; height: 38px; flex: none; border-radius: 12px; display: grid; place-items: center; background: var(--bg-2); border: 1px solid var(--line); font-size: 18px; }
+  .contact-top small { display: block; color: var(--muted); font-size: 12px; }
+  .contact-top b { font-size: 15px; }
+  .contact-top .call b { font-size: 20px; letter-spacing: .5px; color: var(--pink); }
+  .contact-top .call .go { margin-left: auto; font-weight: 700; font-size: 14px; color: #2a0a2f; background: linear-gradient(135deg, #ffb3df, var(--pink-strong)); padding: 8px 14px; border-radius: 999px; white-space: nowrap; }
+  .icon-call { width: 38px; height: 38px; padding: 0; border-radius: 50%; font-size: 17px; text-decoration: none; display: inline-grid; place-items: center; border: 1px solid var(--line); background: var(--bg-2); }
+  @media (max-width: 420px) { .nav a.link { display: none; } }
+
+  /* ---------- Các mục nội dung ---------- */
+  section.block-sec { max-width: 860px; margin: 0 auto; padding: 36px 16px 8px; scroll-margin-top: 70px; }
+  .sec-title { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+  .sec-title h2 { margin: 0; font-size: 26px; font-weight: 800; }
+  .sec-title h2 span { color: var(--pink); }
+  .sec-title a { font-size: 14px; color: var(--muted); }
+  .poster {
+    border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line);
+    box-shadow: 0 10px 40px rgba(0,0,0,.35); background: var(--card);
+  }
+  .poster img { width: 100%; height: auto; }
+
+  footer { text-align: center; color: var(--muted); font-size: 13px; padding: 40px 16px 110px; }
+
+  /* Nút đặt phòng nổi ở cuối màn hình (điện thoại) */
+  .float-cta {
+    position: fixed; left: 16px; right: 16px; bottom: max(16px, env(safe-area-inset-bottom));
+    z-index: 15; display: none;
+  }
+  @media (max-width: 640px) {
+    .nav a.link { display: none; }
+    .float-cta { display: block; }
+    .sec-title h2 { font-size: 22px; }
+  }
+
+  /* ---------- Khung đặt phòng ---------- */
+  .overlay {
+    position: fixed; inset: 0; z-index: 50; background: rgba(8, 2, 12, .72);
+    display: none; align-items: flex-end; justify-content: center;
+  }
+  .overlay.open { display: flex; }
+  .sheet {
+    width: 100%; max-width: 1040px; max-height: 92vh; overflow: auto;
+    background: var(--bg-2); border: 1px solid var(--line);
+    border-radius: 22px 22px 0 0; padding: 0 16px 24px;
+    animation: up .25s ease;
+  }
+  @media (min-width: 720px) {
+    .overlay { align-items: center; padding: 24px; }
+    .sheet { border-radius: 22px; }
+  }
+  @keyframes up { from { transform: translateY(30px); opacity: 0; } to { transform: none; opacity: 1; } }
+  .sheet-head {
+    position: sticky; top: 0; z-index: 2; background: var(--bg-2);
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 14px 0 12px; border-bottom: 1px solid var(--line); margin-bottom: 16px;
+  }
+  .sheet-head h3 { margin: 0; font-size: 20px; }
+  .icon-btn {
+    appearance: none; border: 1px solid var(--line); background: var(--card); color: var(--cream);
+    width: 38px; height: 38px; border-radius: 50%; font-size: 20px; cursor: pointer; line-height: 1;
+  }
+  .back-btn {
+    appearance: none; border: 0; background: none; color: var(--muted); font: inherit;
+    cursor: pointer; padding: 6px 0; display: none;
+  }
+  .grabber { width: 44px; height: 5px; border-radius: 5px; background: var(--line); margin: 10px auto 0; }
+  @media (min-width: 720px) { .grabber { display: none; } }
+
+  /* Thẻ phòng: xếp dọc trên điện thoại, 3 cột trên máy tính */
+  .rooms { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  @media (min-width: 860px) { .rooms { grid-template-columns: repeat(3, 1fr); } }
+  .room {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    overflow: hidden; display: flex; flex-direction: column; cursor: pointer;
+    transition: transform .15s ease, border-color .15s ease;
+  }
+  .room:hover { transform: translateY(-2px); border-color: var(--pink); }
+  .room .photo { position: relative; aspect-ratio: 4 / 3; overflow: hidden; }
+  .room .photo img { width: 100%; height: 100%; object-fit: cover; }
+  .room .tag {
+    position: absolute; left: 12px; top: 12px; background: rgba(255, 244, 234, .95); color: #4a1460;
+    font-weight: 800; padding: 4px 12px; border-radius: 999px; font-size: 15px;
+  }
+  .room .body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .room .meta { display: flex; flex-wrap: wrap; gap: 6px; }
+  .room .meta .chip { font-size: 13px; padding: 4px 10px; }
+  .room p { margin: 0; color: var(--muted); font-size: 14px; }
+  .room .price { font-weight: 700; color: var(--pink); }
+  .room .btn { margin-top: auto; }
+
+  /* Bảng nhập thông tin */
+  .picked {
+    display: flex; gap: 12px; align-items: center; background: var(--card);
+    border: 1px solid var(--line); border-radius: 14px; padding: 10px; margin-bottom: 18px;
+  }
+  .picked img { width: 96px; height: 72px; object-fit: cover; border-radius: 10px; flex: none; }
+  .picked b { display: block; font-size: 17px; }
+  .picked small { color: var(--muted); }
+  form { max-width: 520px; margin: 0 auto; }
+  .form-wrap { max-width: 520px; margin: 0 auto; }
+  .field { margin-bottom: 14px; }
+  .field label { display: block; font-weight: 600; margin-bottom: 6px; }
+  .field input {
+    width: 100%; font: inherit; font-size: 16px; color: var(--cream);
+    background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px;
+  }
+  .field input:focus { outline: 2px solid var(--pink); outline-offset: 1px; border-color: transparent; }
+  .field .hint { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .field .err { font-size: 13px; color: #ff9b9b; margin-top: 4px; display: none; }
+  .field.invalid input { border-color: #ff9b9b; }
+  .field.invalid .err { display: block; }
+
+  .field select {
+    width: 100%; font: inherit; font-size: 16px; color: var(--cream);
+    background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px;
+  }
+  .field.invalid select { border-color: #ff9b9b; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .slot {
+    appearance: none; font: inherit; cursor: pointer; text-align: center; color: var(--cream);
+    background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 10px 6px;
+  }
+  .slot b { display: block; font-size: 14px; }
+  .slot span { display: block; font-size: 13px; color: var(--pink); font-weight: 700; margin-top: 2px; }
+  .slot small { display: block; font-size: 11px; color: var(--muted); }
+  .slot[aria-pressed="true"] { border-color: var(--pink); background: rgba(255, 95, 191, .16); box-shadow: 0 0 0 2px rgba(255, 95, 191, .35); }
+  .field.invalid .slot { border-color: #ff9b9b; }
+  .estimate {
+    display: none; justify-content: space-between; align-items: center; gap: 10px;
+    background: rgba(255, 95, 191, .1); border: 1px dashed var(--pink); border-radius: 12px;
+    padding: 10px 14px; margin: -4px 0 14px; font-size: 14px;
+  }
+  .estimate.show { display: flex; }
+  .estimate b { color: var(--pink); font-size: 18px; white-space: nowrap; }
+  input[type="date"] { color-scheme: dark; }
+  select { color-scheme: dark; }
+  .note { font-size: 13px; color: var(--muted); text-align: center; margin-top: 12px; }
+
+  .done { text-align: center; max-width: 460px; margin: 0 auto; padding: 8px 0; }
+  .done .tick {
+    width: 64px; height: 64px; border-radius: 50%; margin: 6px auto 12px;
+    background: rgba(126, 224, 168, .15); color: var(--ok); display: grid; place-items: center; font-size: 34px;
+  }
+  .done table { width: 100%; border-collapse: collapse; margin: 14px 0; text-align: left; }
+  .done td { padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .done td:first-child { color: var(--muted); width: 42%; }
+
+  .step { display: none; }
+  .step.active { display: block; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#top">MOO<span>DI</span></a>
+  <nav class="nav">
+    <a class="link" href="#bang-gia">Bảng giá</a>
+    <a class="link" href="#menu">Menu</a>
+    <a class="icon-call" href="tel:0962252250" aria-label="Gọi đặt phòng 0962 252 250">📞</a>
+    <button class="btn small" type="button" data-open-booking>Đặt phòng</button>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <img class="logo" src="images/logo.jpg" alt="Logo MOODI Music Box – Hát, Chụp, Chill" width="1672" height="941">
+    <div class="info">
+      <span class="chip">🕙 Mở cửa 10:00 – 24:00 hằng ngày</span>
+      <span class="chip">🎤 Phòng S · M · VIP</span>
+      <span class="chip">📸 Photobooth 70.000đ/lượt</span>
+    </div>
+    <div class="contact-top">
+      <a class="call" href="tel:0962252250" aria-label="Gọi 0962 252 250">
+        <span class="ic">📞</span>
+        <span><small>Hotline đặt phòng · bấm để gọi</small><b>0962 252 250</b></span>
+      </a>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=S%E1%BB%91+22+Hu%E1%BB%B3nh+Th%C3%BAc+Kh%C3%A1ng%2C+%C4%90%E1%BB%91ng+%C4%90a%2C+H%C3%A0+N%E1%BB%99i" target="_blank" rel="noopener">
+        <span class="ic">📍</span>
+        <span><small>Địa chỉ · bấm để xem bản đồ</small><b>Số 22 Huỳnh Thúc Kháng, Đống Đa, Hà Nội</b></span>
+      </a>
+    </div>
+    <div class="cta">
+      <button class="btn" type="button" data-open-booking>🎤 Đặt phòng</button>
+      <a class="btn ghost" href="tel:0962252250">📞 Gọi ngay</a>
+    </div>
+  </section>
+
+  <section class="block-sec" id="bang-gia">
+    <div class="sec-title">
+      <h2>Bảng <span>giá</span></h2>
+      <a href="images/bang-gia.jpg" target="_blank" rel="noopener">Xem ảnh lớn</a>
+    </div>
+    <div class="poster">
+      <img src="images/bang-gia.jpg" alt="Bảng giá dịch vụ MOODI: Music Box, Photobooth, Đồ ăn và nước uống" loading="lazy" width="744" height="1024">
+    </div>
+  </section>
+
+  <section class="block-sec" id="menu">
+    <div class="sec-title">
+      <h2>Menu <span>đồ uống</span></h2>
+      <a href="images/menu.jpg" target="_blank" rel="noopener">Xem ảnh lớn</a>
+    </div>
+    <div class="poster">
+      <img src="images/menu.jpg" alt="Menu đồ uống, đồ ăn nhẹ và combo của MOODI" loading="lazy" width="1199" height="1312">
+    </div>
+  </section>
+</main>
+
+<footer>
+  © MOODI Music Box · Website minh họa cho môn học, chức năng đặt phòng chỉ để trình bày.
+</footer>
+
+<div class="float-cta">
+  <button class="btn block" type="button" data-open-booking>🎤 Đặt phòng</button>
+</div>
+
+<!-- ================= Khung đặt phòng ================= -->
+<div class="overlay" id="booking" role="dialog" aria-modal="true" aria-labelledby="booking-title">
+  <div class="sheet">
+    <div class="grabber"></div>
+    <div class="sheet-head">
+      <div>
+        <button class="back-btn" type="button" id="back-btn">← Chọn phòng khác</button>
+        <h3 id="booking-title">Chọn loại phòng</h3>
+      </div>
+      <button class="icon-btn" type="button" id="close-btn" aria-label="Đóng">×</button>
+    </div>
+
+    <!-- Bước 1: chọn phòng -->
+    <div class="step active" id="step-rooms">
+      <div class="rooms" id="rooms"></div>
+    </div>
+
+    <!-- Bước 2: nhập thông tin -->
+    <div class="step" id="step-form">
+      <div class="form-wrap">
+        <div class="picked" id="picked"></div>
+        <form id="form" novalidate>
+          <div class="field" id="f-name">
+            <label for="name">Tên</label>
+            <input id="name" name="name" type="text" autocomplete="name" placeholder="Ví dụ: Nguyễn Văn A">
+            <div class="err">Vui lòng nhập tên.</div>
+          </div>
+          <div class="field" id="f-people">
+            <label for="people">Số người</label>
+            <input id="people" name="people" type="number" inputmode="numeric" min="1" placeholder="Ví dụ: 4">
+            <div class="hint" id="people-hint"></div>
+            <div class="err" id="people-err"></div>
+          </div>
+          <div class="field" id="f-date">
+            <label for="date">Ngày hát</label>
+            <input id="date" name="date" type="date">
+            <div class="hint" id="date-hint"></div>
+            <div class="err">Vui lòng chọn ngày (từ hôm nay trở đi).</div>
+          </div>
+          <div class="field" id="f-slot">
+            <label>Khung giờ</label>
+            <div class="slots" id="slots"></div>
+            <div class="err">Vui lòng chọn khung giờ.</div>
+          </div>
+          <div class="two">
+            <div class="field" id="f-start">
+              <label for="start">Giờ bắt đầu</label>
+              <select id="start" name="start"></select>
+              <div class="err" id="start-err">Giờ này đã qua, hãy chọn giờ khác.</div>
+            </div>
+            <div class="field">
+              <label for="hours">Số giờ hát</label>
+              <select id="hours" name="hours"></select>
+            </div>
+          </div>
+          <div class="estimate" id="estimate"></div>
+          <div class="field" id="f-phone">
+            <label for="phone">Số điện thoại</label>
+            <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ví dụ: 0912345678">
+            <div class="err">Số điện thoại gồm 10 chữ số, bắt đầu bằng số 0.</div>
+          </div>
+          <button class="btn block" type="submit">Xác nhận đặt phòng</button>
+          <p class="note">Đây là bản minh họa: thông tin không được gửi hay lưu ở đâu cả.</p>
+        </form>
+      </div>
+    </div>
+
+    <!-- Bước 3: hoàn tất -->
+    <div class="step" id="step-done">
+      <div class="done">
+        <div class="tick">✓</div>
+        <h3 style="margin:0 0 4px">Đặt phòng thành công!</h3>
+        <p style="margin:0;color:var(--muted)">MOODI sẽ gọi lại để xác nhận giờ hát (minh họa).</p>
+        <table id="summary"></table>
+        <button class="btn block" type="button" id="finish-btn">Xong</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Thông tin 3 loại phòng (sức chứa và giá theo bảng giá dịch vụ)
+  const ROOMS = [
+    { id: 'S',   name: 'Phòng S',   img: 'images/phong-s.jpg',   min: 2, max: 4, area: '8 – 10 m²',
+      desc: 'Không gian ấm cúng, riêng tư, phù hợp nhóm nhỏ, cặp đôi.', from: '75.000đ' },
+    { id: 'M',   name: 'Phòng M',   img: 'images/phong-m.jpg',   min: 4, max: 6, area: '12 – 16 m²',
+      desc: 'Rộng rãi, thoải mái cho nhóm bạn và những buổi tụ tập sôi động.', from: '85.000đ' },
+    { id: 'VIP', name: 'Phòng VIP', img: 'images/phong-vip.jpg', min: 6, max: 8, area: '20 – 28 m²',
+      desc: 'Không gian cao cấp, âm thanh sống động, hợp tiệc sinh nhật, liên hoan, sự kiện nhóm.', from: '95.000đ' },
+  ];
+
+  // Giá theo bảng giá dịch vụ (nghìn đồng/giờ): [trước 14h, 14h–18h, 18h–đóng cửa]
+  const PRICE = {
+    S:   { wd: [75, 100, 125], we: [90, 115, 140] },
+    M:   { wd: [85, 110, 135], we: [100, 125, 150] },
+    VIP: { wd: [95, 120, 145], we: [110, 135, 165] },
+  };
+  const SLOTS = [
+    { name: 'Trước 14h', range: '10h – 14h', from: 10, to: 14 },
+    { name: '14h – 18h', range: '14h – 18h', from: 14, to: 18 },
+    { name: '18h – Đóng cửa', range: '18h – 24h', from: 18, to: 24 },
+  ];
+  const DAYS = ['Chủ nhật', 'Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7'];
+  let slotIdx = -1;
+  const money = (k) => (k * 1000).toLocaleString('vi-VN') + 'đ';
+  const pad = (n) => String(n).padStart(2, '0');
+  const frameOf = (h) => (h < 14 ? 0 : h < 18 ? 1 : 2);
+  const ymd = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const $ = (s) => document.querySelector(s);
+  const overlay = $('#booking'), title = $('#booking-title'), backBtn = $('#back-btn');
+  let current = null;
+
+  // Vẽ thẻ phòng
+  $('#rooms').innerHTML = ROOMS.map((r) => `
+    <article class="room" data-room="${r.id}" tabindex="0">
+      <div class="photo">
+        <img src="${r.img}" alt="${r.name}" loading="lazy">
+        <span class="tag">${r.name}</span>
+      </div>
+      <div class="body">
+        <div class="meta">
+          <span class="chip">👥 ${r.min} – ${r.max} người</span>
+          <span class="chip">📐 ${r.area}</span>
+        </div>
+        <p>${r.desc}</p>
+        <p>Giá từ <span class="price">${r.from}/giờ</span></p>
+        <button class="btn block" type="button">Chọn ${r.name}</button>
+      </div>
+    </article>`).join('');
+
+  function showStep(id) {
+    document.querySelectorAll('.step').forEach((s) => s.classList.toggle('active', s.id === id));
+    backBtn.style.display = id === 'step-form' ? 'inline-block' : 'none';
+    title.textContent = { 'step-rooms': 'Chọn loại phòng', 'step-form': 'Thông tin đặt phòng', 'step-done': 'Hoàn tất' }[id];
+    overlay.querySelector('.sheet').scrollTop = 0;
+  }
+  function openBooking() {
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    showStep('step-rooms');
+  }
+  function closeBooking() {
+    overlay.classList.remove('open');
+    document.body.style.overflow = '';
+    $('#form').reset();
+    document.querySelectorAll('.field').forEach((f) => f.classList.remove('invalid'));
+  }
+  function pickRoom(id) {
+    current = ROOMS.find((r) => r.id === id);
+    $('#picked').innerHTML = `<img src="${current.img}" alt="">
+      <div><b>${current.name}</b><small>${current.min} – ${current.max} người · giá từ ${current.from}/giờ</small></div>`;
+    $('#people').min = 1; $('#people').max = current.max;
+    $('#people-hint').textContent = `Phòng này phù hợp ${current.min} – ${current.max} người.`;
+    resetSchedule();
+    showStep('step-form');
+    setTimeout(() => $('#name').focus(), 50);
+  }
+
+  // ---- Chọn ngày & khung giờ ----
+  function selDate() { const v = $('#date').value; if (!v) return null; const [y, m, d] = v.split('-').map(Number); return new Date(y, m - 1, d); }
+  function isWeekend(d) { const w = d.getDay(); return w === 0 || w === 5 || w === 6; }
+  function renderSlots() {
+    const d = selDate();
+    const kind = d && isWeekend(d) ? 'we' : 'wd';
+    $('#date-hint').textContent = d ? `${DAYS[d.getDay()]} · giá ${kind === 'we' ? 'cuối tuần (T6 – CN)' : 'ngày thường (T2 – T5)'}` : '';
+    $('#slots').innerHTML = SLOTS.map((sl, i) => `
+      <button type="button" class="slot" data-slot="${i}" aria-pressed="${i === slotIdx}">
+        <b>${sl.name}</b><small>${sl.range}</small><span>${current ? money(PRICE[current.id][kind][i]) : ''}/giờ</span>
+      </button>`).join('');
+  }
+  function renderTimes() {
+    const keepStart = +$('#start').value;
+    if (slotIdx < 0) { $('#start').innerHTML = '<option value="">Chọn khung giờ trước</option>'; $('#hours').innerHTML = ''; updateEstimate(); return; }
+    const sl = SLOTS[slotIdx]; let opts = '';
+    for (let h = sl.from; h < sl.to; h++) opts += `<option value="${h}">${pad(h)}:00</option>`;
+    $('#start').innerHTML = opts;
+    if (keepStart >= sl.from && keepStart < sl.to) $('#start').value = keepStart;
+    renderHours();
+  }
+  function renderHours() {
+    const st = +$('#start').value, keep = +$('#hours').value || 2;
+    const maxH = Math.min(4, 24 - st); let opts = '';
+    for (let n = 1; n <= maxH; n++) opts += `<option value="${n}">${n} giờ</option>`;
+    $('#hours').innerHTML = opts; $('#hours').value = Math.min(keep, maxH);
+    updateEstimate();
+  }
+  function calc() {
+    const d = selDate(); if (!d || slotIdx < 0 || !current) return null;
+    const kind = isWeekend(d) ? 'we' : 'wd', st = +$('#start').value, n = +$('#hours').value;
+    let total = 0; for (let h = st; h < st + n; h++) total += PRICE[current.id][kind][frameOf(h)];
+    return { st, n, total };
+  }
+  function updateEstimate() {
+    const c = calc(), el = $('#estimate');
+    if (!c) { el.classList.remove('show'); return; }
+    el.innerHTML = `<span>Tạm tính ${c.n} giờ (${pad(c.st)}:00 – ${pad((c.st + c.n) % 24)}:00)</span><b>${money(c.total)}</b>`;
+    el.classList.add('show');
+  }
+  function resetSchedule() {
+    const today = new Date(); $('#date').min = ymd(today); $('#date').value = ymd(today);
+    slotIdx = -1; renderSlots(); renderTimes();
+  }
+  $('#date').addEventListener('change', () => { $('#f-date').classList.remove('invalid'); renderSlots(); updateEstimate(); });
+  $('#slots').addEventListener('click', (e) => {
+    const b = e.target.closest('.slot'); if (!b) return;
+    slotIdx = +b.dataset.slot; $('#f-slot').classList.remove('invalid');
+    renderSlots(); renderTimes();
+  });
+  $('#start').addEventListener('change', () => { $('#f-start').classList.remove('invalid'); renderHours(); });
+  $('#hours').addEventListener('change', updateEstimate);
+
+  document.querySelectorAll('[data-open-booking]').forEach((b) => b.addEventListener('click', openBooking));
+  $('#close-btn').addEventListener('click', closeBooking);
+  $('#finish-btn').addEventListener('click', closeBooking);
+  backBtn.addEventListener('click', () => showStep('step-rooms'));
+  overlay.addEventListener('click', (e) => { if (e.target === overlay) closeBooking(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && overlay.classList.contains('open')) closeBooking(); });
+  $('#rooms').addEventListener('click', (e) => {
+    const card = e.target.closest('.room'); if (card) pickRoom(card.dataset.room);
+  });
+  $('#rooms').addEventListener('keydown', (e) => {
+    const card = e.target.closest('.room'); if (card && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pickRoom(card.dataset.room); }
+  });
+
+  // Bỏ báo lỗi khi người dùng sửa lại ô đó
+  document.querySelectorAll('.field input').forEach((i) =>
+    i.addEventListener('input', () => i.closest('.field').classList.remove('invalid')));
+
+  // Kiểm tra thông tin rồi báo thành công (không gửi đi đâu)
+  $('#form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = $('#name').value.trim();
+    const people = parseInt($('#people').value, 10);
+    const phone = $('#phone').value.replace(/[\s.-]/g, '');
+    const okName = name.length > 0;
+    const okPeople = Number.isInteger(people) && people >= 1 && people <= current.max;
+    const okPhone = /^0\d{9}$/.test(phone);
+    $('#people-err').textContent = `Nhập số người từ 1 đến ${current.max}.`;
+    $('#f-name').classList.toggle('invalid', !okName);
+    $('#f-people').classList.toggle('invalid', !okPeople);
+    $('#f-phone').classList.toggle('invalid', !okPhone);
+    const d = selDate(), today = new Date(); today.setHours(0, 0, 0, 0);
+    const okDate = !!d && d >= today;
+    const okSlot = slotIdx >= 0;
+    const now = new Date();
+    const okStart = !(okDate && okSlot && d.getTime() === today.getTime() && +$('#start').value <= now.getHours());
+    $('#f-date').classList.toggle('invalid', !okDate);
+    $('#f-slot').classList.toggle('invalid', !okSlot);
+    $('#f-start').classList.toggle('invalid', !okStart);
+    if (!(okName && okPeople && okPhone && okDate && okSlot && okStart)) {
+      const firstBad = document.querySelector('#form .field.invalid'); if (firstBad) firstBad.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    const c = calc();
+
+    const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    $('#summary').innerHTML = `
+      <tr><td>Phòng</td><td><b>${current.name}</b></td></tr>
+      <tr><td>Tên</td><td>${esc(name)}</td></tr>
+      <tr><td>Số người</td><td>${people}</td></tr>
+      <tr><td>Ngày</td><td>${DAYS[d.getDay()]}, ${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()}</td></tr>
+      <tr><td>Giờ hát</td><td>${pad(c.st)}:00 – ${pad((c.st + c.n) % 24)}:00 (${c.n} giờ)</td></tr>
+      <tr><td>Tạm tính</td><td><b>${money(c.total)}</b></td></tr>
+      <tr><td>Số điện thoại</td><td>${esc(phone)}</td></tr>`;
+    showStep('step-done');
+  });
+</script>
+</body>
+</html>
