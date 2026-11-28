@@ -13,6 +13,6 @@ Mở file `index.html` bằng trình duyệt.
 1. Tạo repository mới trên GitHub (ví dụ `moodi`), chọn Public.
 2. Bấm "Add file" → "Upload files", kéo cả `index.html`, `README.md` và thư mục `images` vào, rồi bấm "Commit changes".
 3. Vào Settings → Pages → Source chọn "Deploy from a branch", Branch chọn `main` và thư mục `/ (root)`, bấm Save.
-4. Đợi 1–2 phút, web sẽ có địa chỉ dạng `https://<tên-tài-khoản>.github.io/moodi/`.
+4. Đợi 1–2 phút, web sẽ có địa chỉ dạng `https://moodi-musicbox.github.io/`.
 
 Chức năng đặt phòng chỉ để minh họa: thông tin không được gửi hay lưu ở đâu.
